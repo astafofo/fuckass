@@ -1,0 +1,69 @@
+EXERCISE 1: Python Basic Libraries (Math, NumPy, SciPy, Statistics)
+
+Aim: Implement Python basic libraries such as Math, NumPy, SciPy and Statistics and demonstrate mathematical functions, array attributes, matrix operations, determinant calculation, and eigenvalues.
+
+Algorithm:
+1. Start the program.
+2. Import required libraries: math, numpy, scipy, statistics.
+3. Implement mathematical functions using math library.
+4. Create arrays and perform operations using NumPy.
+5. Reshape arrays into different dimensions.
+6. Generate matrices using NumPy.
+7. Compute determinant using SciPy.
+8. Compute eigenvalues and eigenvectors using SciPy.
+9. Display results.
+10. Stop.
+
+Program 1: Mathematical Functions
+import math
+x = 10.7
+print("Floor:", math.floor(x))
+print("Ceil:", math.ceil(x))
+print("Sqrt(25):", math.sqrt(25))
+print("Integer sqrt(16):", math.isqrt(16))
+print("GCD(20,30):", math.gcd(20,30))
+
+Program 2: NumPy Array Attributes
+import numpy as np
+a = np.array([[1,2,3],[4,5,6]])
+print("Array:\n",a)
+print("Dimension:", a.ndim)
+print("Shape:", a.shape)
+print("Size:", a.size)
+
+Program 3: NumPy Array Operations
+import numpy as np
+a = np.array([10,20,30,40])
+print("Sum:", a.sum())
+print("Mean:", a.mean())
+print("Sorted:", np.sort(a))
+print("Sin values:", np.sin(a))
+
+Program 4: Reshape 1D to 2D and 3D
+import numpy as np
+a = np.array([1,2,3,4,5,6,7,8])
+b = a.reshape(2,4)
+c = a.reshape(2,2,2)
+print("2D Matrix:\n", b)
+print("3D Matrix:\n", c)
+
+Program 5: Generate Random Matrix
+import numpy as np
+a = np.random.randint(1,10,(3,3))
+print("Random Matrix:\n", a)
+
+Program 6: Determinant using SciPy
+import numpy as np
+A = np.array([[2,3],[1,4]])
+det = np.linalg.det(A)
+print("Matrix:\n", A)
+print("Determinant:", det)
+
+Program 7: Eigenvalues and Eigenvectors
+import numpy as np
+A = np.array([[1,2],[3,4]])
+val, vec = np.linalg.eig(A)
+print("Eigenvalues:", val)
+print("Eigenvectors:\n", vec)
+
+Result: Successfully executed Python basic libraries and operations.

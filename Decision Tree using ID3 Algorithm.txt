@@ -1,0 +1,51 @@
+EXERCISE 4: Decision Tree using ID3 Algorithm
+
+Aim: Implement ID3 decision tree algorithm on a dataset.
+
+Algorithm:
+1. Start.
+2. Import NumPy.
+3. Define dataset and attribute names.
+4. Define entropy function.
+5. Define function to choose best attribute by information gain.
+6. Split dataset based on selected attribute.
+7. Recursively build tree.
+8. Apply stopping conditions.
+9. Display tree structure.
+10. Stop.
+
+Program:
+import numpy as np
+
+data = np.array([
+    [1,1,1,1,0],[1,1,1,2,0],[2,1,1,1,1],[3,2,1,1,1],[3,3,2,1,1],
+    [3,3,2,2,0],[2,3,2,2,1],[1,2,1,1,0],[1,3,2,1,1],[3,2,2,1,1],
+    [1,2,2,2,1],[2,2,1,2,1],[2,1,2,1,1],[3,2,1,2,0]
+])
+h = ['Outlook','Temp','Humidity','Windy']
+
+def e(y):
+    p = np.bincount(y)/len(y)
+    return -sum(i*np.log2(i) for i in p if i>0)
+
+def best(d,a):
+    return max(a, key=lambda x: e(d[:,-1]) - sum(len(s:=d[d[:,x]==v])/len(d)*e(s[:,-1]) for v in np.unique(d[:,x])))
+
+def tree(d,a,ind=""):
+    y = d[:,-1]
+    if len(set(y))==1:
+        print(ind+"Result:", int(y[0]))
+        return
+    if not a:
+        print(ind+"Result:", int(np.bincount(y).argmax()))
+        return
+    b = best(d,a)
+    print(ind+h[b])
+    for v in np.unique(d[:,b]):
+        print(f"{ind} |-- Val({int(v)}) -> ", end="")
+        tree(d[d[:,b]==v], [i for i in a if i!=b], ind+" | ")
+
+print("--- Decision Tree Structure ---")
+tree(data, [0,1,2,3])
+
+Result: Decision tree using ID3 algorithm successfully implemented.

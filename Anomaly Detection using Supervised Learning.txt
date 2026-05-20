@@ -1,0 +1,34 @@
+EXERCISE 8: Anomaly Detection using Supervised Learning (Logistic Regression)
+
+Aim: Implement anomaly detection using Logistic Regression.
+
+Algorithm:
+1. Start.
+2. Import LogisticRegression, confusion_matrix, classification_report.
+3. Define dataset (X, y) with normal and anomalous samples.
+4. Create and train Logistic Regression model.
+5. Predict on test data.
+6. Generate confusion matrix and classification report.
+7. Predict anomaly for new input.
+8. Display results.
+9. Stop.
+
+Program:
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, classification_report
+
+X = [[100,1],[200,2],[300,3],[4000,10]]
+y = [0,0,0,1]
+
+model = LogisticRegression()
+model.fit(X, y)
+
+X_test = [[150,1],[3500,9]]
+y_test = [0,1]
+y_pred = model.predict(X_test)
+
+print("Confusion Matrix:\n", confusion_matrix(y_test, y_pred))
+print("\nClassification Report:\n", classification_report(y_test, y_pred))
+print("\nNew Prediction (5000,12):", model.predict([[5000,12]])[0])
+
+Result: Anomaly detection successfully implemented. Model correctly identified normal and anomalous data.

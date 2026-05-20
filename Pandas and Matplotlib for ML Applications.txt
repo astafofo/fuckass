@@ -1,0 +1,54 @@
+EXERCISE 2: Pandas and Matplotlib for ML Applications
+
+Aim: Implement Pandas and Matplotlib to create Series, compare with NumPy arrays, load DataFrames, and plot graphs.
+
+Algorithm:
+1. Start.
+2. Import pandas, numpy, matplotlib.
+3. Create and display a Series.
+4. Access index and values.
+5. Compare NumPy array with Pandas Series.
+6. Load dataset into DataFrame.
+7. Plot graphs using Matplotlib.
+8. Display results.
+9. Stop.
+
+Program 1: Create Series
+import pandas as pd
+data = [10,20,30,40,50]
+s = pd.Series(data)
+print("Series:\n", s)
+
+Program 2: Access Index and Values
+import pandas as pd
+data = [5,10,15,20]
+s = pd.Series(data)
+print("Series:\n", s)
+print("Index:", s.index)
+print("Values:", s.values)
+
+Program 3: Compare NumPy Array vs Pandas Series
+import numpy as np
+import pandas as pd
+arr = np.array([1,2,3,4])
+series = pd.Series([1,2,3,4])
+print("NumPy array:", arr)
+print("Pandas Series:\n", series)
+
+Program 4: Load Dataset into DataFrame
+import pandas as pd
+data = {"Name": ["A","B","C"], "Age": [21,22,23], "Marks": [85,90,88]}
+df = pd.DataFrame(data)
+print("DataFrame:\n", df)
+
+Program 5: Plot Graph with Matplotlib
+import matplotlib.pyplot as plt
+x = [1,2,3,4]
+y = [10,20,25,30]
+plt.plot(x,y)
+plt.title("Simple Line Graph")
+plt.xlabel("X-axis")
+plt.ylabel("Y-axis")
+plt.show()
+
+Result: Successfully implemented Pandas and Matplotlib for ML applications.

@@ -1,0 +1,41 @@
+EXERCISE 10: Intrusion Detection System using SVM
+
+Aim: Develop an Intrusion Detection System using SVM to classify network activities as normal or intrusion.
+
+Algorithm:
+1. Start.
+2. Import numpy and matplotlib.
+3. Prepare dataset (packet_size, login_attempts) with labels.
+4. Separate features (X) and labels (Y).
+5. Initialize SVM classifier.
+6. Train SVM model.
+7. Predict on test data.
+8. Compare predicted vs actual.
+9. Calculate accuracy.
+10. Display results.
+11. Stop.
+
+Program:
+import numpy as np
+from sklearn import svm
+
+# Features: [packet_size, login_attempts]
+X_train = np.array([[100,1],[120,1],[150,2],[80,1],[2000,10],[2500,15],[1800,8],[2200,12]])
+y_train = np.array([0,0,0,0,1,1,1,1])  # 0=normal, 1=intrusion
+
+X_test = np.array([[110,1],[2100,11]])
+y_test = np.array([0,1])
+
+clf = svm.SVC(kernel='linear')
+clf.fit(X_train, y_train)
+y_pred = clf.predict(X_test)
+
+print("Predictions:", y_pred)
+accuracy = np.mean(y_pred == y_test) * 100
+print("Accuracy: {:.2f}%".format(accuracy))
+
+# New sample
+new = np.array([[5000,20]])
+print("New sample (5000,20) prediction:", clf.predict(new)[0])
+
+Result: Intrusion Detection System using SVM successfully classified network traffic as normal or intrusion.

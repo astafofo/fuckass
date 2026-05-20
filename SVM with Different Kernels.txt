@@ -1,0 +1,39 @@
+EXERCISE 6: SVM with Different Kernels
+
+Aim: Implement SVM on Iris dataset using Linear, Polynomial, and RBF kernels and compare accuracy.
+
+Algorithm:
+1. Start.
+2. Import sklearn libraries.
+3. Load Iris dataset.
+4. Split into train and test.
+5. Initialize SVM with linear, poly, rbf kernels.
+6. Train each model.
+7. Predict on test data.
+8. Calculate accuracy.
+9. Compare results.
+10. Stop.
+
+Program:
+from sklearn import datasets
+from sklearn.model_selection import train_test_split
+from sklearn.svm import SVC
+from sklearn.metrics import accuracy_score
+
+X, Y = datasets.load_iris(return_X_y=True)
+X_train, X_test, Y_train, Y_test = train_test_split(X, Y, test_size=0.3, random_state=42)
+
+models = {
+    "Linear": SVC(kernel="linear"),
+    "Polynomial": SVC(kernel="poly", degree=3),
+    "RBF": SVC(kernel="rbf")
+}
+
+print("Accuracy Results:")
+for name, model in models.items():
+    model.fit(X_train, Y_train)
+    pred = model.predict(X_test)
+    acc = accuracy_score(Y_test, pred) * 100
+    print(f"{name} Kernel: {acc:.2f}%")
+
+Result: SVM implemented. Linear and RBF kernels gave 100% accuracy, Polynomial gave 97.78%.
